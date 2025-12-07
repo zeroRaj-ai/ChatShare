@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Messages</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fafafa;
+            padding: 40px;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            padding: 10px;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background: black;
+            color: white;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📨 All Contact Messages</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Date</th>
+        </tr>
+
+        {% for msg in data %}
+        <tr>
+            <td>{{msg.name}}</td>
+            <td>{{msg.email}}</td>
+            <td>{{msg.phone}}</td>
+            <td>{{msg.subject}}</td>
+            <td>{{msg.message}}</td>
+            <td>{{msg.date}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <p style="text-align:center;margin-top:20px;">
+        <a href="/">← Back to Form</a>
+    </p>
+
+</body>
+
+</html>

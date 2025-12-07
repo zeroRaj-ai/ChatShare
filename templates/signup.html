@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Signup | ChatApp</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #0d0f14;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+        
+        .box {
+            width: 380px;
+            background: #111522;
+            padding: 35px 32px;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(79, 195, 247, .25);
+            animation: fade .45s ease;
+            border: 1px solid rgba(255, 255, 255, .07);
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: scale(.93);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #4FC3F7;
+        }
+        
+        label {
+            font-size: 14px;
+            color: #cfe3ff;
+        }
+        
+        .field {
+            position: relative;
+            margin-top: 12px;
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 12px 38px 12px 12px;
+            background: #1a2238;
+            border: 1px solid #32405c;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #fff;
+            outline: none;
+            transition: .35s;
+        }
+        
+        .field input:focus {
+            border-color: #4FC3F7;
+            box-shadow: 0 0 8px rgba(79, 195, 247, .6);
+        }
+        
+        .icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .75;
+            font-size: 15px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            background: #4FC3F7;
+            color: #000;
+            cursor: pointer;
+            transition: .35s;
+        }
+        
+        button:hover {
+            background: #2fb7eb;
+            box-shadow: 0 0 12px rgba(79, 195, 247, .85);
+        }
+        
+        .msg {
+            color: #ff5e6c;
+            background: rgba(255, 80, 80, .11);
+            padding: 6px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            animation: shake .35s ease;
+        }
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(0)
+            }
+            25% {
+                transform: translateX(-4px)
+            }
+            50% {
+                transform: translateX(4px)
+            }
+            100% {
+                transform: translateX(0)
+            }
+        }
+        
+        .bottom-text {
+            margin-top: 14px;
+            font-size: 14px;
+            text-align: center;
+            opacity: .75;
+        }
+        
+        .bottom-text a {
+            color: #4FC3F7;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>📝 Create Account</h2>
+
+        {% for m in messages %}
+        <p class="msg">⚠ {{ m }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <div class="field">
+                <input type="text" name="name" placeholder="Enter your full name" required>
+                <span class="icon">👤</span>
+            </div>
+
+            <label>Phone Number (Login ID)</label>
+            <div class="field">
+                <input type="text" name="phone" maxlength="12" placeholder="10 digit phone number" required>
+                <span class="icon">📱</span>
+            </div>
+
+            <label>Password</label>
+            <div class="field">
+                <input type="password" name="password" placeholder="Enter password" required>
+                <span class="icon">🔒</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="field">
+                <input type="password" name="confirm" placeholder="Confirm password" required>
+                <span class="icon">✔</span>
+            </div>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p class="bottom-text">
+            Already registered? <a href="/login/">Login</a>
+        </p>
+    </div>
+
+</body>
+
+</html>

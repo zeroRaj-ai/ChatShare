@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>All Users</title>
+
+    <style>
+        /* === GLOBAL DARK THEME === */
+        
+        body {
+            margin: 0;
+            font-family: Poppins, Arial, sans-serif;
+            background: #0f172a;
+            /* DARK BG */
+            padding: 25px;
+            color: #fff;
+        }
+        /* === MAIN CONTENT CARD === */
+        
+        .box {
+            width: 65%;
+            margin: auto;
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+            animation: fade .4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: .3;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        /* === HEADING === */
+        
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 22px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+        /* === EACH USER CARD === */
+        
+        .user-card {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            background: #1a2234;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15.5px;
+            border-left: 4px solid #38bdf8;
+            transition: .35s;
+            cursor: pointer;
+        }
+        
+        .user-card:hover {
+            background: #202c49;
+            transform: scale(1.022);
+            box-shadow: 0 0 12px rgba(56, 189, 248, .45);
+        }
+        /* === BUTTONS SECTION === */
+        
+        .buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-left: 6px;
+            transition: .3s;
+            box-shadow: 0 0 8px rgba(255, 255, 255, .15);
+        }
+        /* GLOW NEON BUTTONS */
+        
+        .chat-btn {
+            background: #0ea5e9;
+        }
+        
+        .chat-btn:hover {
+            background: #0284c7;
+            box-shadow: 0 0 12px #0ea5e9, 0 0 25px #0ea5e9;
+        }
+        
+        .call-btn {
+            background: #10b981;
+        }
+        
+        .call-btn:hover {
+            background: #059669;
+            box-shadow: 0 0 12px #10b981, 0 0 25px #10b981;
+        }
+        
+        .video-btn {
+            background: #f59e0b;
+        }
+        
+        .video-btn:hover {
+            background: #d97706;
+            box-shadow: 0 0 12px #fbbf24, 0 0 25px #fbbf24;
+        }
+        /* === LOGOUT BUTTON === */
+        
+        .logout {
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .logout a {
+            background: #ef4444;
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: .3s;
+        }
+        
+        .logout a:hover {
+            background: #dc2626;
+            box-shadow: 0 0 15px #ef4444, 0 0 25px #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>All Users</h2>
+
+        {% for u in users %}
+        <div class="user-card">
+            <span>
+                {{ u.first_name|default:"User" }}
+            </span>
+
+
+            <div class="buttons">
+                <a class="chat-btn" href="/chat/{{ u.id }}/">💬 Chat</a>
+                <a class="call-btn" href="/call/{{ u.id }}/">📞 Call</a>
+                <a class="video-btn" href="/video-call/{{ u.id }}/">📹 Video</a>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center;font-weight:bold;">No users available.</p>
+        {% endfor %}
+
+        <div class="logout">
+            <a href="/logout/">Logout ❌</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

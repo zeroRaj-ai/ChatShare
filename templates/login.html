@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login | ChatApp</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            height: 100vh;
+            background: #0d0f14;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 360px;
+            padding: 32px;
+            border-radius: 14px;
+            background: rgba(17, 21, 34, 0.94);
+            box-shadow: 0 0 35px rgba(79, 195, 247, .25);
+            animation: fadeIn .45s ease;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(.94);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        h2 {
+            text-align: center;
+            color: #4FC3F7;
+            font-size: 26px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        
+        .field {
+            position: relative;
+            margin-bottom: 18px;
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 12px 38px 12px 12px;
+            background: #1a2238;
+            border: 1px solid #3a4b69;
+            border-radius: 6px;
+            font-size: 15px;
+            color: white;
+            outline: none;
+            transition: .35s;
+        }
+        
+        .field input:focus {
+            border-color: #4FC3F7;
+            box-shadow: 0 0 12px rgba(79, 195, 247, .75);
+        }
+        
+        .icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .78;
+            pointer-events: none;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #4FC3F7;
+            color: #000;
+            transition: .35s;
+        }
+        
+        button:hover {
+            background: #27b4e9;
+            box-shadow: 0 0 14px rgba(79, 195, 247, 0.85);
+        }
+        
+        .msg-error {
+            color: #FF5E6C;
+            background: rgba(255, 60, 60, .12);
+            border-left: 3px solid #ff5e6c;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            animation: shake .35s ease;
+            font-size: 14px;
+        }
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(0)
+            }
+            25% {
+                transform: translateX(-4px)
+            }
+            50% {
+                transform: translateX(4px)
+            }
+            75% {
+                transform: translateX(-4px)
+            }
+            100% {
+                transform: translateX(0)
+            }
+        }
+        
+        .bottom-text {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            opacity: .78;
+        }
+        
+        .bottom-text a {
+            color: #4FC3F7;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>📱 Login</h2>
+
+        {% for m in messages %}
+        <p class="msg-error">⚠ {{ m }}</p>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="field">
+                <input type="text" name="phone" placeholder="Phone Number" required>
+                <span class="icon">📞</span>
+            </div>
+
+            <div class="field">
+                <input type="password" name="password" placeholder="Password" required>
+                <span class="icon">🔑</span>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="bottom-text">
+            No account? <a href="/signup/">Signup</a>
+        </p>
+
+    </div>
+
+</body>
+
+</html>

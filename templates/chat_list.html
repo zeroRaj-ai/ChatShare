@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chats</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #181c29, #0d0f14);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .container {
+            width: 420px;
+            background: rgba(255, 255, 255, .03);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, .5);
+            backdrop-filter: blur(12px);
+            animation: fade .35s ease;
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: scale(.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 22px;
+            letter-spacing: .5px;
+            color: #4FC3F7;
+        }
+        
+        .user {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            transition: .4s;
+            display: block;
+            color: #dbe9ff;
+        }
+        
+        .user:hover {
+            background: #4FC3F7;
+            color: black;
+            transform: translateX(6px);
+            box-shadow: 0 0 12px rgba(79, 195, 247, .6);
+        }
+        
+        .no-user {
+            text-align: center;
+            margin-top: 10px;
+            color: #c9d6ff;
+            font-size: 16px;
+        }
+        
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            padding: 8px 0;
+            background: #ff4d4d;
+            width: 100%;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: .3s;
+        }
+        
+        .back-home:hover {
+            background: #c90000;
+            box-shadow: 0 0 12px #ff4d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📩 Select User to Chat</h2>
+
+        {% for u in users %}
+        <a href="/chat/{{u.id}}" class="user">
+            👤 {{u.first_name|default:u.username}}
+        </a> {% empty %}
+        <p class="no-user">No other users found!</p>
+        {% endfor %}
+
+        <a class="back-home" href="/logout/">Logout</a>
+    </div>
+
+</body>
+
+</html>

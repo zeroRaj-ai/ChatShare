@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Contact Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #eef2f3;
+            padding: 50px;
+        }
+        
+        form {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            background: black;
+            color: white;
+            padding: 10px;
+            border: none;
+            margin-top: 15px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .success {
+            background: #10b010;
+            color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% if messages %} {% for m in messages %}
+    <div class="success">{{m}}</div>
+    {% endfor %} {% endif %}
+
+    <h2 style="text-align:center;">📩 Contact Us</h2>
+    <form method="post">{% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="text" name="phone" placeholder="Your Number" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;">
+        <a href="/messages/">View Messages →</a>
+    </p>
+
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chat & Calls</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #0d0f14;
+            color: white;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* ✦ LEFT USERLIST PANEL */
+        
+        .sidebar {
+            width: 26%;
+            background: rgba(255, 255, 255, .06);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, .15);
+            padding: 18px;
+            overflow-y: auto;
+        }
+        
+        .sidebar h3 {
+            text-align: center;
+            font-size: 23px;
+            color: #4FC3F7;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .logout {
+            display: block;
+            text-align: center;
+            background: #ff4d4d;
+            padding: 8px;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 16px;
+            transition: .35s;
+        }
+        
+        .logout:hover {
+            background: #c90000;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        
+        .sidebar li {
+            padding: 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, .08);
+            margin-bottom: 9px;
+            font-weight: 600;
+            transition: .30s;
+        }
+        
+        .sidebar li:hover {
+            background: #142338;
+            transform: translateX(3px);
+        }
+        
+        .sidebar a {
+            color: #d7e9ff;
+            text-decoration: none;
+            display: block;
+        }
+        /* ✦ CHAT SECTION */
+        
+        .chat {
+            flex: 1;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #4FC3F7;
+        }
+        /* ✦ CALL BUTTONS */
+        
+        .call-btn a {
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-right: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            color: black;
+            transition: .35s;
+        }
+        
+        .voice {
+            background: #00ffa6;
+        }
+        
+        .video {
+            background: #ffc400;
+        }
+        
+        .voice:hover {
+            box-shadow: 0 0 14px #00ffa6;
+        }
+        
+        .video:hover {
+            box-shadow: 0 0 14px #ffc400;
+        }
+        /* ✦ CHAT BOX */
+        
+        .chat-box {
+            flex: 1;
+            background: rgba(255, 255, 255, .05);
+            margin-top: 14px;
+            border-radius: 10px;
+            padding: 15px;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, .4);
+        }
+        
+        .msg {
+            max-width: 70%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            animation: fade .25s;
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: .3;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .me {
+            background: #4FC3F7;
+            color: black;
+            margin-left: auto;
+            border-bottom-right-radius: 0;
+        }
+        
+        .them {
+            background: #172030;
+            margin-right: auto;
+            border-bottom-left-radius: 0;
+        }
+        
+        small {
+            font-size: 10px;
+            opacity: .6;
+            margin-top: 3px;
+            display: block;
+        }
+        /* ✦ INPUT AREA */
+        
+        form {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        form input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            background: #1b2337;
+            color: white;
+            border: none;
+            font-size: 15px;
+            outline: none;
+        }
+        
+        form button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #4FC3F7;
+            color: black;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        form button:hover {
+            box-shadow: 0 0 10px #4FC3F7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ■ USERS PANEL -->
+    <div class="sidebar">
+        <h3>{{ request.user.first_name|default:request.user.username }}</h3>
+        <a href="/logout/" class="logout">Logout</a>
+
+        <ul>
+            {% for u in users %}
+            <li><a href="/chat/?user={{u.id}}">{{u.first_name|default:u.username}}</a></li>
+            {% empty %}
+            <li>No users found</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+    <!-- ■ CHAT PANEL -->
+    <div class="chat">
+
+        {% if active_user %}
+        <h3>💬 Chat with {{active_user.first_name|default:active_user.username}}</h3>
+
+        <div class="call-btn">
+            <a href="{% url 'call' active_user.id %}" class="voice">🔊 Voice Call</a>
+            <a href="{% url 'video_call' active_user.id %}" class="video">📹 Video Call</a>
+        </div>
+
+        <div class="chat-box" id="chatBody">
+            {% for m in messages %}
+            <div class="msg {% if m.sender == request.user %}me{% else %}them{% endif %}">
+                {% if m.sender == request.user %}You{% else %}{{m.sender.first_name}}{% endif %}: {{m.text}}
+                <small>{{m.timestamp}}</small>
+            </div>
+            {% endfor %}
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <input name="message" placeholder="Type message...">
+            <button>Send ➤</button>
+        </form>
+
+        {% else %}
+        <h2 style="margin-top:40px;">← Select a user to chat 😄</h2>
+        {% endif %}
+
+    </div>
+
+
+    <script>
+        /** 🔥 Auto Scroll Always Bottom */
+        function autoScroll() {
+            let c = document.getElementById("chatBody");
+            if (c) {
+                c.scrollTop = c.scrollHeight;
+            }
+        }
+        autoScroll();
+        setInterval(autoScroll, 400);
+    </script>
+
+</body>
+
+</html>
